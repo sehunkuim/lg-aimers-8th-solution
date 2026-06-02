@@ -1,0 +1,52 @@
+## 개발 환경 (OS) 및 라이브러리 버전
+
+OS: Ubuntu 22.04.5 LTS (Linux x86_64)
+Python: 3.11
+CUDA: 12.8
+GPU (실험 환경): NVIDIA L4 (VRAM 22.4GiB)
+
+라이브러리 버전:
+- torch: 2.10.0+cu128
+- vllm: 0.17.0
+- llmcompressor: 0.10.0.1
+- transformers: 4.57.3
+- datasets: 4.4.1
+- accelerate: 1.10.1
+- compressed-tensors: 0.14.0.1
+- safetensors: 0.7.0
+
+
+## 외부 데이터 출처
+
+캘리브레이션 데이터로 아래 공개 데이터셋을 사용하였습니다.
+
+1. MANTA-1M
+   - 출처: https://huggingface.co/datasets/LGAI-EXAONE/MANTA-1M
+   - 사용 샘플: 299개 (complexity_label >= 5)
+   - 라이선스: CC BY-NC 4.0
+
+2. GSM8K
+   - 출처: https://huggingface.co/datasets/openai/gsm8k
+   - 사용 샘플: 128개
+   - 라이선스: MIT
+
+3. KMMLU-Redux
+   - 출처: https://huggingface.co/datasets/LGAI-EXAONE/KMMLU-Redux
+   - 사용 샘플: 64개
+   - 라이선스: CC BY-NC 4.0
+
+4. TELEIA
+   - 출처: https://huggingface.co/datasets/gonzmart/teleia
+   - 사용 샘플: 21개
+   - 라이선스: CC BY 4.0
+
+총 캘리브레이션 샘플: 512개, max_sequence_length=2048, seed=42
+
+
+## 경량화 방법 요약
+
+베이스 모델: LGAI-EXAONE/EXAONE-4.0-1.2B
+적용 기법: GPTQ + FP8 양자화
+적용 대상: 모든 Linear 레이어 (embed_tokens, lm_head 제외)
+결과 모델 크기(safetensors): 1.4GB
+재현 코드: 2111_sota.ipynb 순서대로 실행
